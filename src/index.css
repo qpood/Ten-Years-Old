@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@theme {
+  --color-tomato: #C82E2E;
+  --color-tomato-dark: #A92222;
+  --color-cream: #FFF4E3;
+  --color-cream-light: #FFFBF4;
+  --color-ink: #292421;
+  --color-warm-gray: #756B63;
+  --color-kraft: #C9AB7A;
+  --color-calm-green: #2E6F4E;
+  --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-display-en: "Archivo", "Noto Sans SC", sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  input,
+  textarea,
+  select {
+    user-select: text;
+    -webkit-user-select: text;
+    -webkit-touch-callout: default;
+  }
+
+  img.allow-save {
+    -webkit-touch-callout: default;
+    user-select: auto;
+    -webkit-user-select: auto;
+  }
+
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #E7DBCA;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+}
+
+/* Subtle paper grain background texture for bakery print feel */
+.paper-surface {
+  background-color: #FFF4E3;
+  background-image:
+    radial-gradient(rgba(41, 36, 33, 0.03) 1px, transparent 0),
+    radial-gradient(rgba(201, 171, 122, 0.08) 1px, transparent 0);
+  background-size: 22px 22px, 14px 14px;
+  background-position: 0 0, 7px 7px;
+}
+
+.desktop-desk {
+  background-color: #DFD1BC;
+  background-image:
+    radial-gradient(rgba(41, 36, 33, 0.045) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Brand signature double horizontal line (一 / 二 motif) */
+.double-rule-top {
+  border-top: 2px solid #292421;
+  position: relative;
+}
+.double-rule-top::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #292421;
+  margin-top: 3px;
+}
+
+.double-rule-bottom {
+  border-bottom: 2px solid #292421;
+  padding-bottom: 10px;
+  position: relative;
+}
+.double-rule-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  height: 1px;
+  background: #292421;
+}
+
+.double-rule-red {
+  border-top: 2px solid #C82E2E;
+  position: relative;
+}
+.double-rule-red::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #C82E2E;
+  margin-top: 3px;
+}
+
+/* Stage transitions & micro animations (compositor-only) */
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-screen-in {
+  animation: screenIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes floatHint {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px) scale(1.04);
+  }
+}
+
+.animate-float-hint {
+  animation: floatHint 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bpJitter {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1.5px, 1px);
+  }
+  50% {
+    transform: translate(1.5px, -1px);
+  }
+  75% {
+    transform: translate(-1px, -1px);
+  }
+}
+
+.animate-bp-jitter {
+  animation: bpJitter 0.22s linear infinite;
+}
+
+@keyframes breathRing {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0.18;
+  }
+  100% {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+}
+
+.animate-breath-ring {
+  animation: breathRing 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-breath-ring-delayed {
+  animation: breathRing 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s infinite;
+}
+
+@keyframes flameFlicker {
+  0% {
+    transform: scaleY(1) scaleX(1) rotate(-2deg);
+  }
+  50% {
+    transform: scaleY(1.07) scaleX(0.96) rotate(2.5deg);
+  }
+  100% {
+    transform: scaleY(0.98) scaleX(1.03) rotate(-1.5deg);
+  }
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flameFlicker 0.85s ease-in-out infinite alternate;
+}
+
+@keyframes cupcakeTwinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.animate-twinkle {
+  animation: cupcakeTwinkle 2.2s ease-in-out infinite;
+}
+
+@keyframes flyArc {
+  0% {
+    transform: translate(var(--from-x, 0px), var(--from-y, 0px)) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  48% {
+    transform: translate(calc(var(--from-x, 0px) * 0.45), calc(var(--from-y, 0px) * 0.45 - 54px)) scale(1.08) rotate(-10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0px, 0px) scale(0.38) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+.animate-fly-arc {
+  animation: flyArc 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cakeSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-cake-spin {
+  transform-origin: center center;
+  animation: cakeSpin 5.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bp-jitter,
+  .animate-breath-ring,
+  .animate-breath-ring-delayed,
+  .animate-flame,
+  .animate-twinkle,
+  .animate-cake-spin {
+    animation: none;
+  }
+}

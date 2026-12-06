@@ -1,0 +1,6 @@
+{
+  "name": "陪你走过这十年 · 左一右二",
+  "description": "温州平阳新纪元学校蓝田校区十岁成长礼互动纪念小游戏，重温孩子0到10岁成长瞬间，生成左一右二定制十年养娃毕业证海报。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

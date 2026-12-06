@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>陪你走过这十年 · 平阳新纪元蓝田校区十岁成长礼</title>
+  <style>
+    :root {
+      --bg: #FFF9F0;
+      --bg-card: #FFFFFF;
+      --ink: #3D2B22;
+      --ink-soft: #7A6357;
+      --coral: #E76F51;
+      --coral-dark: #D0573B;
+      --gold: #E9A93B;
+      --gold-soft: #FDF1D6;
+      --sage: #5A8F69;
+      --sage-soft: #E9F4EC;
+      --cream-line: #EFE3D2;
+      --shadow: 0 10px 30px rgba(92, 60, 38, 0.09);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: #F3E8D8;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      max-height: 900px;
+      margin: 0 auto;
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(233, 169, 59, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 82%, rgba(231, 111, 81, 0.10), transparent 40%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 60px rgba(61, 43, 34, 0.16);
+    }
+
+    @media (min-width: 480px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .app-shell {
+        border-radius: 30px;
+        height: min(860px, calc(100vh - 32px));
+      }
+    }
+
+    /* 顶部栏 */
+    .top-bar {
+      position: relative;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 8px;
+    }
+
+    .school-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--cream-line);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .sound-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--cream-line);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* 进度条 */
+    .timeline-wrap {
+      padding: 4px 18px 10px;
+      display: none;
+    }
+    .timeline-wrap.active {
+      display: block;
+    }
+    .timeline-track {
+      position: relative;
+      height: 6px;
+      background: var(--cream-line);
+      border-radius: 999px;
+      margin: 10px 8px 6px;
+    }
+    .timeline-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--coral));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(.22,1,.36,1);
+    }
+    .timeline-stops {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--ink-soft);
+      padding: 0 2px;
+    }
+    .timeline-stops span.on {
+      color: var(--coral);
+      font-weight: 700;
+    }
+
+    /* 屏幕视图 */
+    .screen {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      padding: 8px 20px calc(20px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      animation: fadeUp 0.35s ease;
+    }
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 封面 */
+    .cover-hero {
+      text-align: center;
+      padding: 10px 0 14px;
+    }
+    .cover-icon {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #FFF3D6 0%, rgba(255, 243, 214, 0) 72%);
+      animation: floatY 3.2s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .cover-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .cover-sub {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      margin: 0 auto;
+      max-width: 290px;
+    }
+
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--cream-line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin: 14px 0 18px;
+    }
+    .field-row {
+      margin-bottom: 12px;
+    }
+    .field-row:last-child {
+      margin-bottom: 0;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      height: 42px;
+      border-radius: 12px;
+      border: 1.5px solid var(--cream-line);
+      background: #FFFDF9;
+      padding: 0 12px;
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    .field-input:focus, .field-select:focus {
+      border-color: var(--coral);
+      background: #FFFFFF;
+    }
+    .role-chips {
+      display: flex;
+      gap: 8px;
+    }
+    .role-chip {
+      flex: 1;
+      height: 38px;
+      border-radius: 12px;
+      border: 1.5px solid var(--cream-line);
+      background: #FFFDF9;
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .role-chip.active {
+      border-color: var(--coral);
+      background: #FFF0EB;
+      color: var(--coral);
+    }
+
+    .primary-btn {
+      width: 100%;
+      height: 52px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #EE7B5A, #DE5B3E);
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 22px rgba(222, 91, 62, 0.28);
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .primary-btn:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(222, 91, 62, 0.24);
+    }
+    .secondary-btn {
+      width: 100%;
+      height: 46px;
+      border: 1.5px solid var(--cream-line);
+      border-radius: 14px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cover-foot {
+      text-align: center;
+      font-size: 12px;
+      color: #A08B7E;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    /* 关卡卡片 */
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: center;
+      background: var(--gold-soft);
+      color: #9A6512;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .stage-title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+    .stage-desc {
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin: 0 auto 14px;
+      max-width: 310px;
+    }
+
+    .play-card {
+      flex: 1;
+      min-height: 310px;
+      background: var(--bg-card);
+      border: 1px solid var(--cream-line);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-hint {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--coral);
+      background: #FFF2ED;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .meter-box {
+      width: 100%;
+      max-width: 260px;
+    }
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .meter-bar {
+      height: 12px;
+      background: #F4EAE0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--gold), var(--coral));
+      transition: width 0.2s ease;
+    }
+
+    /* 关卡1：奶瓶 */
+    .bottle-btn {
+      width: 150px;
+      height: 170px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.1s;
+    }
+    .bottle-btn.shake {
+      animation: bottleShake 0.26s ease;
+    }
+    @keyframes bottleShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-16deg) scale(1.06); }
+      60% { transform: rotate(15deg) scale(1.06); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    /* 关卡2：安抚 */
+    .comfort-zone {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #FFF5EB 0%, #FDE8D7 100%);
+      border: 2px dashed #F0B79E;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .comfort-zone:active {
+      transform: scale(0.95);
+    }
+    .kid-face {
+      font-size: 64px;
+      line-height: 1;
+      transition: transform 0.2s;
+    }
+    .comfort-bubble {
+      min-height: 22px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--coral);
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* 关卡3：装书包 */
+    .bag-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .bag-box {
+      width: 136px;
+      height: 126px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, #FFE4B8, #F4C47A);
+      border: 3px solid #D99B43;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.2s;
+    }
+    .bag-box.pop {
+      transform: scale(1.08);
+    }
+    .bag-items {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+    .pack-item {
+      flex: 1;
+      max-width: 96px;
+      padding: 12px 6px;
+      border-radius: 16px;
+      border: 1.5px solid var(--cream-line);
+      background: #FFFDF9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+    .pack-item .ico {
+      font-size: 28px;
+    }
+    .pack-item .lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .pack-item.done {
+      opacity: 0.35;
+      transform: scale(0.9);
+      pointer-events: none;
+      background: var(--sage-soft);
+      border-color: var(--sage);
+    }
+
+    /* 关卡4：辅导作业血压表 */
+    .bp-card {
+      width: 100%;
+      background: #FFF7F4;
+      border: 1.5px solid #F7D4C8;
+      border-radius: 18px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .bp-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: #D93829;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.25s;
+    }
+    .bp-num.calm {
+      color: var(--sage);
+    }
+    .bp-note {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+    .homework-doodle {
+      font-family: "Comic Sans MS", "Chalkboard SE", cursive, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #6B5344;
+      background: #FFFDF7;
+      border: 1px dashed #D8C5B2;
+      padding: 8px 16px;
+      border-radius: 12px;
+      margin: 6px 0;
+    }
+    .hold-btn {
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      border: 4px solid #F4B9A8;
+      background: linear-gradient(145deg, #EE7B5A, #D8583B);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.35;
+      box-shadow: 0 12px 26px rgba(216, 88, 59, 0.28);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, background 0.25s;
+      touch-action: none;
+    }
+    .hold-btn.holding {
+      transform: scale(0.93);
+      background: linear-gradient(145deg, #6EA87E, #4D825C);
+      border-color: #B7DEC2;
+      box-shadow: 0 8px 22px rgba(77, 130, 92, 0.34);
+    }
+
+    /* 关卡5：点亮10岁蛋糕 */
+    .cake-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .candles-row {
+      display: flex;
+      gap: 26px;
+      margin-bottom: -10px;
+      z-index: 5;
+    }
+    .candle-btn {
+      position: relative;
+      width: 52px;
+      height: 82px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0;
+    }
+    .flame {
+      width: 20px;
+      height: 28px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: radial-gradient(circle at 50% 68%, #FFF7B2 0%, #FFB72B 52%, #FF6B2B 100%);
+      box-shadow: 0 0 18px rgba(255, 179, 43, 0.85), 0 0 36px rgba(255, 130, 43, 0.45);
+      opacity: 0;
+      transform: scale(0.3);
+      transition: all 0.25s ease;
+      margin-bottom: 2px;
+    }
+    .candle-btn.lit .flame {
+      opacity: 1;
+      transform: scale(1);
+      animation: flicker 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes flicker {
+      from { transform: scale(1) rotate(-3deg); }
+      to { transform: scale(1.08) rotate(3deg); }
+    }
+    .candle-num {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--coral);
+      text-shadow: 0 2px 0 #FFFFFF, 0 4px 10px rgba(231, 111, 81, 0.28);
+      line-height: 1;
+    }
+    .candle-btn:not(.lit) .candle-num {
+      color: #C9B7A9;
+    }
+    .cake-svg {
+      width: 220px;
+      height: auto;
+      filter: drop-shadow(0 12px 18px rgba(130, 82, 52, 0.14));
+    }
+
+    /* 过关轻弹窗 */
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 249, 240, 0.94);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 30;
+      animation: fadeUp 0.28s ease;
+    }
+    .stage-overlay.show {
+      display: flex;
+    }
+    .ov-emoji {
+      font-size: 52px;
+      margin-bottom: 10px;
+    }
+    .ov-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+    .ov-text {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin: 0 0 20px;
+      max-width: 270px;
+    }
+
+    /* 浮动粒子文字 */
+    .pop-float {
+      position: fixed;
+      pointer-events: none;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--coral);
+      z-index: 99;
+      animation: floatGone 0.9s ease-out forwards;
+    }
+    @keyframes floatGone {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(1.15); }
+    }
+
+    /* 结局海报页 */
+    .result-head {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .result-head h2 {
+      font-size: 20px;
+      margin: 0 0 4px;
+    }
+    .result-head p {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .poster-frame {
+      background: #FFFFFF;
+      border: 1px solid var(--cream-line);
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .poster-img {
+      width: 100%;
+      max-width: 310px;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+    }
+    .save-tip {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--coral);
+      margin-top: 8px;
+    }
+
+    .wish-box {
+      background: var(--bg-card);
+      border: 1px solid var(--cream-line);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .wish-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .wish-chip {
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--cream-line);
+      background: #FFFDF9;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .wish-chip.active {
+      border-color: var(--coral);
+      background: #FFF0EB;
+      color: var(--coral);
+      font-weight: 600;
+    }
+    .wish-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .wish-input-row input {
+      flex: 1;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--cream-line);
+      padding: 0 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .wish-apply {
+      padding: 0 14px;
+      height: 38px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* 礼花画布 */
+    #confettiCanvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <canvas id="confettiCanvas"></canvas>
+
+    <div class="top-bar">
+      <div class="school-pill">平阳新纪元学校 · 蓝田校区</div>
+      <button class="sound-btn" id="soundToggle" title="音效开关">🔊</button>
+    </div>
+
+    <div class="timeline-wrap" id="timelineWrap">
+      <div class="timeline-track">
+        <div class="timeline-fill" id="timelineFill"></div>
+      </div>
+      <div class="timeline-stops">
+        <span data-s="1">1岁</span>
+        <span data-s="2">3岁</span>
+        <span data-s="3">6岁</span>
+        <span data-s="4">8岁</span>
+        <span data-s="5">10岁</span>
+      </div>
+    </div>
+
+    <!-- 封面 -->
+    <section class="screen active" id="screenCover">
+      <div class="cover-hero">
+        <div class="cover-icon">
+          <svg width="94" height="94" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="54" fill="#FFF3D6"/>
+            <rect x="28" y="62" width="64" height="32" rx="10" fill="#F8D8B0" stroke="#3D2B22" stroke-width="3"/>
+            <path d="M28 70C36 77 44 65 52 71C60 77 68 65 76 71C84 77 88 68 92 70V62C92 56.5 87.5 52 82 52H38C32.5 52 28 56.5 28 62V70Z" fill="#FFFDF9" stroke="#3D2B22" stroke-width="3"/>
+            <circle cx="44" cy="52" r="5" fill="#E76F51"/>
+            <circle cx="76" cy="52" r="5" fill="#E76F51"/>
+            <rect x="49" y="34" width="6" height="18" rx="3" fill="#E9A93B" stroke="#3D2B22" stroke-width="2.5"/>
+            <rect x="65" y="34" width="6" height="18" rx="3" fill="#E76F51" stroke="#3D2B22" stroke-width="2.5"/>
+            <path d="M52 21C55 25 55 30 52 32C49 30 49 25 52 21Z" fill="#FFAE2B"/>
+            <path d="M68 21C71 25 71 30 68 32C65 30 65 25 68 21Z" fill="#FFAE2B"/>
+          </svg>
+        </div>
+        <h1 class="cover-title">陪你走过这十年</h1>
+        <p class="cover-sub">从0岁到10岁，3650个日夜。点开这段小旅程，致敬孩子长大，也致敬辛苦了十年的你。</p>
+      </div>
+
+      <div class="form-card">
+        <div class="field-row">
+          <label class="field-label" for="childName">孩子的小名（选填，将印在纪念证书上）</label>
+          <input class="field-input" id="childName" type="text" maxlength="10" placeholder="例如：朵朵 / 小宇 / 宝贝" />
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="classSelect">所在班级（蓝田校区四年级）</label>
+          <select class="field-select" id="classSelect">
+            <option value="四(1)班">四(1)班</option>
+            <option value="四(2)班">四(2)班</option>
+            <option value="四(3)班">四(3)班</option>
+            <option value="四(4)班">四(4)班</option>
+            <option value="四(5)班">四(5)班</option>
+            <option value="四(6)班">四(6)班</option>
+            <option value="四(7)班">四(7)班</option>
+            <option value="四(8)班">四(8)班</option>
+            <option value="四(9)班">四(9)班</option>
+            <option value="四(10)班">四(10)班</option>
+            <option value="四(11)班">四(11)班</option>
+            <option value="四(12)班">四(12)班</option>
+            <option value="四(13)班">四(13)班</option>
+            <option value="四(14)班">四(14)班</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <label class="field-label">你的身份</label>
+          <div class="role-chips" id="roleChips">
+            <button type="button" class="role-chip active" data-role="妈妈">妈妈</button>
+            <button type="button" class="role-chip" data-role="爸爸">爸爸</button>
+            <button type="button" class="role-chip" data-role="爸妈">爸妈</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="primary-btn" id="startBtn">出发，重走这十年</button>
+      <div class="cover-foot">十岁成长礼特别互动 · 萃迪烘焙手作陪伴</div>
+    </section>
+
+    <!-- 关卡1：1岁 凌晨摇奶 -->
+    <section class="screen" id="screen1">
+      <div class="stage-badge">第 1 站 · 1 岁</div>
+      <h2 class="stage-title">凌晨三点的温奶瓶</h2>
+      <p class="stage-desc">窗外漆黑，怀里传来哭声。迷迷糊糊爬起来冲好奶，快点把奶粉摇匀吧。</p>
+      <div class="play-card">
+        <div class="stage-hint">连续点击奶瓶，把奶摇匀</div>
+        <button class="bottle-btn" id="bottleBtn" type="button" aria-label="摇晃奶瓶">
+          <svg width="110" height="150" viewBox="0 0 110 150" fill="none">
+            <rect x="44" y="10" width="22" height="18" rx="9" fill="#F6C370" stroke="#3D2B22" stroke-width="3"/>
+            <rect x="34" y="26" width="42" height="14" rx="6" fill="#E76F51" stroke="#3D2B22" stroke-width="3"/>
+            <rect x="26" y="40" width="58" height="94" rx="18" fill="#FFFFFF" stroke="#3D2B22" stroke-width="3.5"/>
+            <rect id="milkLiquid" x="30" y="72" width="50" height="58" rx="14" fill="#FFF1CF"/>
+            <line x1="34" y1="62" x2="46" y2="62" stroke="#C5B0A0" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="34" y1="80" x2="50" y2="80" stroke="#C5B0A0" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="34" y1="98" x2="46" y2="98" stroke="#C5B0A0" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="62" cy="88" r="4" fill="#FFFFFF"/>
+            <circle cx="54" cy="106" r="3" fill="#FFFFFF"/>
+          </svg>
+        </button>
+        <div class="meter-box">
+          <div class="meter-label"><span>摇匀进度</span><span id="milkCount">0 / 8</span></div>
+          <div class="meter-bar"><div class="meter-fill" id="milkFill"></div></div>
+        </div>
+        <div class="stage-overlay" id="ov1">
+          <div class="ov-emoji">🍼</div>
+          <h3 class="ov-title">咕咚咕咚，终于睡着了</h3>
+          <p class="ov-text">黑眼圈加了一层，可看着那张呼呼大睡的小脸，心里还是软得一塌糊涂。</p>
+          <button class="primary-btn" onclick="goStage(2)">继续长大 · 去 3 岁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关卡2：3岁 幼儿园门口 -->
+    <section class="screen" id="screen2">
+      <div class="stage-badge">第 2 站 · 3 岁</div>
+      <h2 class="stage-title">幼儿园门口的眼泪</h2>
+      <p class="stage-desc">第一天入园，小手紧紧攥着你的衣角不肯松开。轻拍安抚一下吧。</p>
+      <div class="play-card">
+        <div class="stage-hint">轻拍小人，给TA一点勇气</div>
+        <div class="comfort-zone" id="comfortBtn">
+          <div class="kid-face" id="kidFace">😭</div>
+          <div class="comfort-bubble" id="comfortBubble">“不要走，我要回家…”</div>
+        </div>
+        <div class="meter-box">
+          <div class="meter-label"><span>安心度</span><span id="comfortCount">0 / 5</span></div>
+          <div class="meter-bar"><div class="meter-fill" id="comfortFill"></div></div>
+        </div>
+        <div class="stage-overlay" id="ov2">
+          <div class="ov-emoji">🧸</div>
+          <h3 class="ov-title">擦干眼泪，迈进教室</h3>
+          <p class="ov-text">转身走出校门那一刻，偷偷躲在墙角抹眼泪的，其实是你自己。</p>
+          <button class="primary-btn" onclick="goStage(3)">继续长大 · 去 6 岁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关卡3：6岁 一年级书包 -->
+    <section class="screen" id="screen3">
+      <div class="stage-badge">第 3 站 · 6 岁</div>
+      <h2 class="stage-title">乳牙漏风，背上大书包</h2>
+      <p class="stage-desc">小不点正式成了小学生。依次点一点，把这三件成长信物装进书包吧。</p>
+      <div class="play-card">
+        <div class="stage-hint">点击下方 3 件物品装入书包</div>
+        <div class="bag-stage">
+          <div class="bag-box" id="bagBox">
+            <div style="font-size:48px;line-height:1;">🎒</div>
+            <div style="font-size:12px;font-weight:700;color:#7C4E12;margin-top:6px;" id="bagStatus">已装入 0 / 3</div>
+          </div>
+          <div class="bag-items">
+            <button type="button" class="pack-item" data-pack="0">
+              <span class="ico">🦷</span>
+              <span class="lbl">第一颗乳牙</span>
+            </button>
+            <button type="button" class="pack-item" data-pack="1">
+              <span class="ico">✏️</span>
+              <span class="lbl">削尖的铅笔</span>
+            </button>
+            <button type="button" class="pack-item" data-pack="2">
+              <span class="ico">🧣</span>
+              <span class="lbl">鲜艳红领巾</span>
+            </button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-soft);">每装一件，小人就长高一点</div>
+        <div class="stage-overlay" id="ov3">
+          <div class="ov-emoji">🏫</div>
+          <h3 class="ov-title">正式成为小学生啦</h3>
+          <p class="ov-text">书包比背影还宽，走起路来一晃一晃，你站在校门口目送了好久。</p>
+          <button class="primary-btn" onclick="goStage(4)">继续长大 · 去 8 岁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关卡4：8岁 辅导作业 -->
+    <section class="screen" id="screen4">
+      <div class="stage-badge">第 4 站 · 8 岁</div>
+      <h2 class="stage-title">晚上八点半的数学题</h2>
+      <p class="stage-desc">同一道题讲了三遍又写错，你的血压正在飙升！快长按稳住情绪。</p>
+      <div class="play-card">
+        <div class="bp-card">
+          <div class="bp-num" id="bpNum">178</div>
+          <div class="bp-note" id="bpNote">警告：距离拍桌子还剩 2 秒</div>
+          <div class="homework-doodle">草稿本：3 × 7 = 24 ？</div>
+        </div>
+
+        <button class="hold-btn" id="holdBtn" type="button">
+          <span style="font-size:26px;margin-bottom:4px;">😮‍💨</span>
+          <span>长按深呼吸</span>
+          <span style="font-size:12px;font-weight:500;opacity:0.9;">默念：亲生的</span>
+        </button>
+
+        <div class="meter-box">
+          <div class="meter-label"><span>情绪稳住进度</span><span id="calmPct">0%</span></div>
+          <div class="meter-bar"><div class="meter-fill" id="calmFill" style="background:linear-gradient(90deg,#8BC39B,#4D825C);"></div></div>
+        </div>
+
+        <div class="stage-overlay" id="ov4">
+          <div class="ov-emoji">🧘</div>
+          <h3 class="ov-title">呼，成功稳住血压！</h3>
+          <p class="ov-text">鸡飞狗跳是真的，讲完题后凑过来抱你一下说“谢谢”时，心立刻又化了。</p>
+          <button class="primary-btn" onclick="goStage(5)">迎接 10 岁成长礼</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关卡5：10岁 点亮蛋糕 -->
+    <section class="screen" id="screen5">
+      <div class="stage-badge">终点站 · 10 岁</div>
+      <h2 class="stage-title">点亮十岁的两根蜡烛</h2>
+      <p class="stage-desc" id="stage5Desc">3650个日夜，一路走到平阳新纪元蓝田校区。点一点数字「1」和「0」，为孩子点亮十岁。</p>
+      <div class="play-card" style="background: linear-gradient(180deg, #FFFDF8 0%, #FFF3E4 100%);">
+        <div class="stage-hint" id="candleHint">依次点击「1」和「0」点亮蜡烛</div>
+        <div class="cake-stage">
+          <div class="candles-row">
+            <button type="button" class="candle-btn" id="candle1">
+              <div class="flame"></div>
+              <div class="candle-num">1</div>
+            </button>
+            <button type="button" class="candle-btn" id="candle0">
+              <div class="flame"></div>
+              <div class="candle-num">0</div>
+            </button>
+          </div>
+          <svg class="cake-svg" viewBox="0 0 240 150" fill="none">
+            <ellipse cx="120" cy="134" rx="102" ry="12" fill="#EBD8C3"/>
+            <rect x="44" y="54" width="152" height="74" rx="18" fill="#F7D5AA" stroke="#3D2B22" stroke-width="3.5"/>
+            <path d="M44 74C56 88 70 64 84 78C98 92 112 64 126 78C140 92 154 64 168 78C182 92 190 74 196 74V58C196 47 187 38 176 38H64C53 38 44 47 44 58V74Z" fill="#FFFDF9" stroke="#3D2B22" stroke-width="3.5"/>
+            <circle cx="72" cy="40" r="8" fill="#E76F51" stroke="#3D2B22" stroke-width="2.5"/>
+            <circle cx="120" cy="36" r="8" fill="#E9A93B" stroke="#3D2B22" stroke-width="2.5"/>
+            <circle cx="168" cy="40" r="8" fill="#E76F51" stroke="#3D2B22" stroke-width="2.5"/>
+            <circle cx="88" cy="102" r="4" fill="#E76F51"/>
+            <circle cx="120" cy="104" r="4" fill="#5A8F69"/>
+            <circle cx="152" cy="102" r="4" fill="#E9A93B"/>
+            <text x="120" y="122" text-anchor="middle" font-size="11" font-weight="700" fill="#8C5B38">6寸主蛋糕 + 50个杯子蛋糕</text>
+          </svg>
+        </div>
+        <div style="font-size:12px;color:var(--ink-soft);">孩子10岁了，大人也辛苦了</div>
+
+        <div class="stage-overlay" id="ov5">
+          <div class="ov-emoji">🎂</div>
+          <h3 class="ov-title" id="ov5Title">十岁快乐！</h3>
+          <p class="ov-text">十年前迎来一个小生命，十年后收获一个温暖的少年。今天，大人孩子一起吃口甜的。</p>
+          <button class="primary-btn" id="toResultBtn">领取我的「十年养娃证书」</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 结局：生成海报 -->
+    <section class="screen" id="screenResult">
+      <div class="result-head">
+        <h2>十年养娃毕业证已生成</h2>
+        <p>长按下方图片即可保存，发到班群或朋友圈留个纪念</p>
+      </div>
+
+      <div class="poster-frame">
+        <img id="posterImg" class="poster-img" alt="十年养娃纪念证书" />
+        <div class="save-tip">👆 长按图片保存到手机相册 / 转发微信群</div>
+      </div>
+
+      <div class="wish-box">
+        <div style="font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:6px;">换一句印在证书上的十岁寄语：</div>
+        <div class="wish-chips" id="wishChips"></div>
+        <div class="wish-input-row">
+          <input type="text" id="customWish" maxlength="32" placeholder="或自己写一句给10岁TA的话…" />
+          <button type="button" class="wish-apply" id="applyWishBtn">更新</button>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="secondary-btn" id="replayBtn">再走一遍这十年</button>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="posterCanvas" width="750" height="1220" style="display:none;"></canvas>
+
+  <script>
+    // 状态管理
+    const state = {
+      childName: '宝贝',
+      className: '四(1)班',
+      role: '妈妈',
+      soundOn: true,
+      milkClicks: 0,
+      comfortClicks: 0,
+      packed: [false, false, false],
+      calmProgress: 0,
+      holdingCalm: false,
+      lit1: false,
+      lit0: false,
+      startTime: 0,
+      badgeTitle: '3650天全勤守护者',
+      wish: '吵过作业，红过眼眶，但有你的这十年真甜。'
+    };
+
+    const presetWishes = [
+      '吵过作业，红过眼眶，但有你的这十年真甜。',
+      '十岁啦，慢慢长大，爸妈永远是你最稳的后盾。',
+      '愿你眼里有光，心里有甜，做个快乐的小大人。',
+      '平平安安，自在生长，下一个十年我们继续同行。'
+    ];
+
+    const badgePool = [
+      '3650天全勤守护者',
+      '稳住血压陪读大师',
+      '凌晨三点摇奶冠军',
+      '满分温柔养成家'
+    ];
+
+    // 轻量 Web Audio 合成音效（无外部资源依赖）
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!state.soundOn) return null;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playTone(freq, dur = 0.12, type = 'sine', vol = 0.08, delay = 0) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + delay + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + dur + 0.02);
+      } catch (e) {}
+    }
+
+    function playBirthdayTune() {
+      const notes = [
+        [523.25, 0.16, 0.00],
+        [523.25, 0.16, 0.18],
+        [587.33, 0.28, 0.36],
+        [523.25, 0.28, 0.68],
+        [698.46, 0.28, 1.00],
+        [659.25, 0.48, 1.32]
+      ];
+      notes.forEach(([f, d, t]) => playTone(f, d, 'triangle', 0.09, t));
+    }
+
+    // 浮动小字特效
+    function spawnFloat(text, x, y) {
+      const el = document.createElement('div');
+      el.className = 'pop-float';
+      el.textContent = text;
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 920);
+    }
+
+    // 礼花特效
+    const confCanvas = document.getElementById('confettiCanvas');
+    const confCtx = confCanvas.getContext('2d');
+    let confParticles = [];
+    let confAnimId = null;
+
+    function fireConfetti() {
+      const shell = document.querySelector('.app-shell');
+      confCanvas.width = shell.clientWidth;
+      confCanvas.height = shell.clientHeight;
+      const colors = ['#E76F51', '#E9A93B', '#5A8F69', '#F4A261', '#E88D8D', '#6FA8DC'];
+      for (let i = 0; i < 75; i++) {
+        confParticles.push({
+          x: confCanvas.width * (0.2 + Math.random() * 0.6),
+          y: confCanvas.height * 0.36,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -Math.random() * 10 - 3,
+          size: 5 + Math.random() * 6,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 1
+        });
+      }
+      if (!confAnimId) loopConfetti();
+    }
+
+    function loopConfetti() {
+      confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+      confParticles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.26;
+        p.rot += p.vrot;
+        p.life -= 0.012;
+        confCtx.save();
+        confCtx.globalAlpha = Math.max(0, p.life);
+        confCtx.translate(p.x, p.y);
+        confCtx.rotate(p.rot);
+        confCtx.fillStyle = p.color;
+        confCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        confCtx.restore();
+      });
+      confParticles = confParticles.filter(p => p.life > 0);
+      if (confParticles.length > 0) {
+        confAnimId = requestAnimationFrame(loopConfetti);
+      } else {
+        confAnimId = null;
+      }
+    }
+
+    // 音效开关
+    document.getElementById('soundToggle').addEventListener('click', function () {
+      state.soundOn = !state.soundOn;
+      this.textContent = state.soundOn ? '🔊' : '🔇';
+      if (state.soundOn) playTone(660, 0.08);
+    });
+
+    // 身份选择
+    document.querySelectorAll('.role-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.role-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.role = btn.dataset.role;
+        playTone(520, 0.06);
+      });
+    });
+
+    // 页面切换
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function updateTimeline(step) {
+      const wrap = document.getElementById('timelineWrap');
+      if (step >= 1 && step <= 5) {
+        wrap.classList.add('active');
+        document.getElementById('timelineFill').style.width = ((step - 1) / 4 * 100) + '%';
+        document.querySelectorAll('.timeline-stops span').forEach(sp => {
+          sp.classList.toggle('on', Number(sp.dataset.s) <= step);
+        });
+      } else {
+        wrap.classList.remove('active');
+      }
+    }
+
+    function goStage(num) {
+      playTone(587, 0.1);
+      updateTimeline(num);
+      showScreen('screen' + num);
+      if (num === 5) {
+        document.getElementById('stage5Desc').textContent =
+          `3650个日夜，一路走到平阳新纪元蓝田校区。点一点数字「1」和「0」，为${state.childName}点亮十岁。`;
+        document.getElementById('ov5Title').textContent = `${state.childName}，十岁快乐！`;
+      }
+    }
+    window.goStage = goStage;
+
+    // 开始按钮
+    document.getElementById('startBtn').addEventListener('click', () => {
+      const rawName = document.getElementById('childName').value.trim();
+      state.childName = rawName || '宝贝';
+      state.className = document.getElementById('classSelect').value;
+      state.startTime = Date.now();
+      ensureAudio();
+      playTone(523, 0.1, 'triangle', 0.08, 0);
+      playTone(659, 0.12, 'triangle', 0.08, 0.09);
+      goStage(1);
+    });
+
+    // 关卡 1：摇奶瓶
+    const bottleBtn = document.getElementById('bottleBtn');
+    bottleBtn.addEventListener('click', (e) => {
+      if (state.milkClicks >= 8) return;
+      state.milkClicks++;
+      bottleBtn.classList.remove('shake');
+      void bottleBtn.offsetWidth;
+      bottleBtn.classList.add('shake');
+      playTone(360 + state.milkClicks * 38, 0.09, 'sine', 0.07);
+
+      const pct = (state.milkClicks / 8) * 100;
+      document.getElementById('milkFill').style.width = pct + '%';
+      document.getElementById('milkCount').textContent = `${state.milkClicks} / 8`;
+      const liquid = document.getElementById('milkLiquid');
+      liquid.setAttribute('y', 72 - state.milkClicks * 2.5);
+      liquid.setAttribute('height', 58 + state.milkClicks * 2.5);
+
+      spawnFloat(['摇一摇', '温温的', '快好啦', '咕咚'][state.milkClicks % 4], e.clientX || window.innerWidth / 2, e.clientY || 320);
+
+      if (state.milkClicks >= 8) {
+        setTimeout(() => {
+          playTone(784, 0.2, 'triangle');
+          document.getElementById('ov1').classList.add('show');
+        }, 280);
+      }
+    });
+
+    // 关卡 2：安抚幼儿园哭鼻子
+    const comfortTexts = [
+      '“放学第一个来接你”',
+      '“老师和小朋友都在等你”',
+      '“回头看，我一直在这”',
+      '“吸吸鼻子，真勇敢”',
+      '“拜拜，下午见！”'
+    ];
+    const comfortFaces = ['😢', '🥺', '😌', '🙂', '😄'];
+    document.getElementById('comfortBtn').addEventListener('click', (e) => {
+      if (state.comfortClicks >= 5) return;
+      state.comfortClicks++;
+      playTone(440 + state.comfortClicks * 55, 0.11, 'sine', 0.08);
+      document.getElementById('kidFace').textContent = comfortFaces[state.comfortClicks - 1];
+      document.getElementById('comfortBubble').textContent = comfortTexts[state.comfortClicks - 1];
+      document.getElementById('comfortCount').textContent = `${state.comfortClicks} / 5`;
+      document.getElementById('comfortFill').style.width = (state.comfortClicks / 5 * 100) + '%';
+      spawnFloat('❤️', e.clientX || window.innerWidth / 2, e.clientY || 320);
+
+      if (state.comfortClicks >= 5) {
+        setTimeout(() => {
+          playTone(880, 0.22, 'triangle');
+          document.getElementById('ov2').classList.add('show');
+        }, 380);
+      }
+    });
+
+    // 关卡 3：装书包
+    document.querySelectorAll('.pack-item').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const idx = Number(btn.dataset.pack);
+        if (state.packed[idx]) return;
+        state.packed[idx] = true;
+        btn.classList.add('done');
+        const count = state.packed.filter(Boolean).length;
+        document.getElementById('bagStatus').textContent = `已装入 ${count} / 3`;
+        const bag = document.getElementById('bagBox');
+        bag.classList.remove('pop');
+        void bag.offsetWidth;
+        bag.classList.add('pop');
+        playTone(500 + count * 110, 0.12, 'triangle', 0.08);
+        spawnFloat('装好啦 +1', e.clientX || window.innerWidth / 2, e.clientY || 380);
+
+        if (count === 3) {
+          setTimeout(() => {
+            playTone(880, 0.2, 'triangle');
+            document.getElementById('ov3').classList.add('show');
+          }, 340);
+        }
+      });
+    });
+
+    // 关卡 4：长按深呼吸降血压
+    const holdBtn = document.getElementById('holdBtn');
+    let calmTimer = null;
+
+    function startCalm(e) {
+      e.preventDefault();
+      if (state.calmProgress >= 100) return;
+      state.holdingCalm = true;
+      holdBtn.classList.add('holding');
+      playTone(330, 0.12, 'sine', 0.06);
+    }
+    function stopCalm() {
+      state.holdingCalm = false;
+      holdBtn.classList.remove('holding');
+    }
+
+    holdBtn.addEventListener('touchstart', startCalm, { passive: false });
+    holdBtn.addEventListener('touchend', stopCalm);
+    holdBtn.addEventListener('touchcancel', stopCalm);
+    holdBtn.addEventListener('mousedown', startCalm);
+    window.addEventListener('mouseup', stopCalm);
+
+    calmTimer = setInterval(() => {
+      const active4 = document.getElementById('screen4').classList.contains('active');
+      if (!active4 || state.calmProgress >= 100) return;
+
+      if (state.holdingCalm) {
+        state.calmProgress = Math.min(100, state.calmProgress + 2.5);
+      } else if (state.calmProgress > 0) {
+        state.calmProgress = Math.max(0, state.calmProgress - 0.8);
+      }
+
+      const bp = Math.round(178 - (state.calmProgress / 100) * 63);
+      const bpEl = document.getElementById('bpNum');
+      bpEl.textContent = bp;
+      bpEl.classList.toggle('calm', bp <= 130);
+      document.getElementById('calmPct').textContent = Math.round(state.calmProgress) + '%';
+      document.getElementById('calmFill').style.width = state.calmProgress + '%';
+
+      const note = document.getElementById('bpNote');
+      if (state.calmProgress < 35) note.textContent = '警告：距离拍桌子还剩 2 秒';
+      else if (state.calmProgress < 75) note.textContent = '呼气……亲生的，亲生的……';
+      else note.textContent = '情绪平稳，温柔家长上线！';
+
+      if (state.calmProgress >= 100) {
+        state.holdingCalm = false;
+        holdBtn.classList.remove('holding');
+        playTone(784, 0.25, 'triangle');
+        setTimeout(() => {
+          document.getElementById('ov4').classList.add('show');
+        }, 280);
+      }
+    }, 50);
+
+    // 关卡 5：点亮 10 岁蜡烛
+    function checkCandles() {
+      if (state.lit1 && state.lit0) {
+        document.getElementById('candleHint').textContent = '十岁蜡烛已全部点亮！';
+        fireConfetti();
+        playBirthdayTune();
+        setTimeout(() => {
+          document.getElementById('ov5').classList.add('show');
+        }, 1250);
+      }
+    }
+
+    document.getElementById('candle1').addEventListener('click', function (e) {
+      if (state.lit1) return;
+      state.lit1 = true;
+      this.classList.add('lit');
+      playTone(659, 0.16, 'triangle');
+      spawnFloat('✨ 点亮「1」', e.clientX || window.innerWidth / 2, e.clientY || 280);
+      checkCandles();
+    });
+
+    document.getElementById('candle0').addEventListener('click', function (e) {
+      if (state.lit0) return;
+      state.lit0 = true;
+      this.classList.add('lit');
+      playTone(784, 0.16, 'triangle');
+      spawnFloat('✨ 点亮「0」', e.clientX || window.innerWidth / 2, e.clientY || 280);
+      checkCandles();
+    });
+
+    // 进入结果页并生成证书
+    document.getElementById('toResultBtn').addEventListener('click', () => {
+      const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
+      state.badgeTitle = badgePool[elapsed % badgePool.length];
+      updateTimeline(0);
+      showScreen('screenResult');
+      renderWishChips();
+      renderPoster();
+      fireConfetti();
+    });
+
+    function renderWishChips() {
+      const box = document.getElementById('wishChips');
+      box.innerHTML = '';
+      presetWishes.forEach((w, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'wish-chip' + (state.wish === w ? ' active' : '');
+        b.textContent = `寄语 ${idx + 1}`;
+        b.addEventListener('click', () => {
+          state.wish = w;
+          document.getElementById('customWish').value = '';
+          renderWishChips();
+          renderPoster();
+          playTone(620, 0.08);
+        });
+        box.appendChild(b);
+      });
+    }
+
+    document.getElementById('applyWishBtn').addEventListener('click', () => {
+      const val = document.getElementById('customWish').value.trim();
+      if (!val) return;
+      state.wish = val;
+      document.querySelectorAll('.wish-chip').forEach(c => c.classList.remove('active'));
+      renderPoster();
+      playTone(700, 0.1);
+    });
+
+    // 重玩
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      state.milkClicks = 0;
+      state.comfortClicks = 0;
+      state.packed = [false, false, false];
+      state.calmProgress = 0;
+      state.holdingCalm = false;
+      state.lit1 = false;
+      state.lit0 = false;
+
+      document.getElementById('milkFill').style.width = '0%';
+      document.getElementById('milkCount').textContent = '0 / 8';
+      document.getElementById('milkLiquid').setAttribute('y', 72);
+      document.getElementById('milkLiquid').setAttribute('height', 58);
+
+      document.getElementById('kidFace').textContent = '😭';
+      document.getElementById('comfortBubble').textContent = '“不要走，我要回家…”';
+      document.getElementById('comfortCount').textContent = '0 / 5';
+      document.getElementById('comfortFill').style.width = '0%';
+
+      document.querySelectorAll('.pack-item').forEach(p => p.classList.remove('done'));
+      document.getElementById('bagStatus').textContent = '已装入 0 / 3';
+
+      document.getElementById('bpNum').textContent = '178';
+      document.getElementById('bpNum').classList.remove('calm');
+      document.getElementById('calmPct').textContent = '0%';
+      document.getElementById('calmFill').style.width = '0%';
+
+      document.getElementById('candle1').classList.remove('lit');
+      document.getElementById('candle0').classList.remove('lit');
+      document.getElementById('candleHint').textContent = '依次点击「1」和「0」点亮蜡烛';
+
+      ['ov1', 'ov2', 'ov3', 'ov4', 'ov5'].forEach(id => document.getElementById(id).classList.remove('show'));
+      updateTimeline(0);
+      showScreen('screenCover');
+    });
+
+    // Canvas 绘制高清纪念证书海报
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+      const chars = text.split('');
+      let line = '';
+      let currY = y;
+      for (let i = 0; i < chars.length; i++) {
+        const test = line + chars[i];
+        if (ctx.measureText(test).width > maxWidth && i > 0) {
+          ctx.fillText(line, x, currY);
+          line = chars[i];
+          currY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, currY);
+      return currY;
+    }
+
+    function renderPoster() {
+      const canvas = document.getElementById('posterCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      // 背景底色
+      ctx.fillStyle = '#FFF8EE';
+      ctx.fillRect(0, 0, W, H);
+
+      // 暖色光晕
+      const g1 = ctx.createRadialGradient(130, 140, 20, 130, 140, 280);
+      g1.addColorStop(0, 'rgba(233,169,59,0.20)');
+      g1.addColorStop(1, 'rgba(233,169,59,0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(640, 1020, 20, 640, 1020, 300);
+      g2.addColorStop(0, 'rgba(231,111,81,0.16)');
+      g2.addColorStop(1, 'rgba(231,111,81,0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      // 外层双线证书框
+      drawRoundRect(ctx, 34, 34, W - 68, H - 68, 34);
+      ctx.fillStyle = '#FFFDF9';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#E8D5BD';
+      ctx.stroke();
+
+      drawRoundRect(ctx, 50, 50, W - 100, H - 100, 24);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#EFE1CF';
+      ctx.stroke();
+
+      // 顶部学校徽标条
+      drawRoundRect(ctx, 165, 86, 420, 48, 24);
+      ctx.fillStyle = '#FDF1D6';
+      ctx.fill();
+      ctx.fillStyle = '#9A6512';
+      ctx.font = 'bold 23px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('平阳新纪元学校 · 蓝田校区', W / 2, 118);
+
+      // 主标题
+      ctx.fillStyle = '#3D2B22';
+      ctx.font = '900 54px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('十年养娃毕业证', W / 2, 202);
+
+      ctx.fillStyle = '#8C7264';
+      ctx.font = '24px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('十岁成长礼 · 家长专属纪念证书', W / 2, 244);
+
+      // 精致手绘风10岁蛋糕插画
+      const cx = W / 2;
+      const cy = 412;
+      // 光圈
+      ctx.beginPath();
+      ctx.arc(cx, cy - 16, 118, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFF3DC';
+      ctx.fill();
+      // 盘子
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + 72, 128, 16, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#EAD5BE';
+      ctx.fill();
+      // 蛋糕体
+      drawRoundRect(ctx, cx - 96, cy - 18, 192, 86, 20);
+      ctx.fillStyle = '#F7D3A6';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#3D2B22';
+      ctx.stroke();
+      // 奶油顶
+      drawRoundRect(ctx, cx - 96, cy - 34, 192, 34, 16);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.stroke();
+      // 草莓点缀
+      [cx - 56, cx, cx + 56].forEach((sx, i) => {
+        ctx.beginPath();
+        ctx.arc(sx, cy - 36, 10, 0, Math.PI * 2);
+        ctx.fillStyle = i === 1 ? '#E9A93B' : '#E76F51';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#3D2B22';
+        ctx.stroke();
+      });
+      // 数字 10 蜡烛
+      ctx.fillStyle = '#E76F51';
+      ctx.font = '900 66px "PingFang SC", sans-serif';
+      ctx.fillText('10', cx, cy - 52);
+      // 烛火
+      [cx - 20, cx + 20].forEach(fx => {
+        ctx.beginPath();
+        ctx.ellipse(fx, cy - 116, 9, 14, 0, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFB32B';
+        ctx.fill();
+      });
+
+      // 荣誉勋章标签
+      drawRoundRect(ctx, 185, 520, 380, 56, 28);
+      ctx.fillStyle = '#E76F51';
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 26px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('荣获称号：' + state.badgeTitle, W / 2, 557);
+
+      // 证书正文
+      ctx.fillStyle = '#3D2B22';
+      ctx.font = '27px "PingFang SC", "Microsoft YaHei", sans-serif';
+      const bodyText = `兹证明 ${state.className} ${state.childName} 在${state.role}的陪伴下，圆满走过 3,650 个日夜，正式迈入十岁新旅程！`;
+      wrapText(ctx, bodyText, W / 2, 636, 560, 44);
+
+      // 成长里程碑小图标条
+      const miles = ['1岁 摇奶', '3岁 入园', '6岁 书包', '8岁 作业', '10岁 成长'];
+      const startX = 115;
+      const gap = 130;
+      miles.forEach((m, i) => {
+        const mx = startX + i * gap;
+        drawRoundRect(ctx, mx - 54, 728, 108, 42, 14);
+        ctx.fillStyle = i === 4 ? '#FFF0EB' : '#F8F2E9';
+        ctx.fill();
+        ctx.fillStyle = i === 4 ? '#E76F51' : '#7A6357';
+        ctx.font = 'bold 19px "PingFang SC", "Microsoft YaHei", sans-serif';
+        ctx.fillText(m, mx, 756);
+      });
+
+      // 寄语卡片
+      drawRoundRect(ctx, 90, 804, W - 180, 178, 22);
+      ctx.fillStyle = '#FFF7EB';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#F2DEC3';
+      ctx.stroke();
+
+      ctx.fillStyle = '#A0743A';
+      ctx.font = 'bold 21px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText(`${state.role}写给十岁${state.childName}的话`, W / 2, 846);
+
+      ctx.fillStyle = '#3D2B22';
+      ctx.font = 'bold 28px "PingFang SC", "Microsoft YaHei", sans-serif';
+      wrapText(ctx, `“${state.wish}”`, W / 2, 898, 500, 42);
+
+      // 底部温情金句与品牌落款
+      ctx.fillStyle = '#7A6357';
+      ctx.font = '24px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('孩子10岁了，大人也辛苦了，今天一起吃口甜的。', W / 2, 1054);
+
+      // 分割小线
+      ctx.beginPath();
+      ctx.moveTo(220, 1086);
+      ctx.lineTo(530, 1086);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#E8D5BD';
+      ctx.stroke();
+
+      ctx.fillStyle = '#A78E7D';
+      ctx.font = '20px "PingFang SC", "Microsoft YaHei", sans-serif';
+      ctx.fillText('平阳新纪元学校蓝田校区 · 十岁成长礼', W / 2, 1122);
+      ctx.fillText('十岁手作蛋糕 · 萃迪烘焙', W / 2, 1154);
+
+      document.getElementById('posterImg').src = canvas.toDataURL('image/png');
+    }
+  </script>
+</body>
+</html>
